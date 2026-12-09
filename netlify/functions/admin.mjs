@@ -10,7 +10,8 @@
  *
  * Only signed-in owners (see lib/owner.mjs) get anything back.
  */
-import { admin, getUser } from "@netlify/identity";
+import { readFile } from "node:fs/promises";
+import { admin, getUser, verifyRequestOrigin } from "@netlify/identity";
 import { db } from "../../db/index.js";
 import { listContacts, recentEmails } from "../../db/email.js";
 import { appAccounts, stripeEntitlements } from "../../db/schema.js";
@@ -18,8 +19,19 @@ import { brevoStatus, emailLayout, sendEmail } from "../../lib/email.mjs";
 import { listAllIdentityUsers } from "../../lib/identity-users.mjs";
 import { isOwner, ownerEmails } from "../../lib/owner.mjs";
 
-const json = (body, status = 200) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+const privateHeaders = {
+  "Cache-Control": "private, no-store",
+  "Netlify-CDN-Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+const json = (body, status = 200) => Response.json(body, { status, headers: privateHeaders });
+
+const html = (body, status = 200) =>
+  new Response(body, {
+    status,
+    headers: { ...privateHeaders, "Content-Type": "text/html; charset=utf-8" },
+  });
 
 const lower = (value) => (value || "").trim().toLowerCase();
 
@@ -104,12 +116,28 @@ const buildPeople = ({ users, accounts, entitlements, contacts }) => {
 };
 
 export default async (req) => {
+  const page = new URL(req.url).pathname.replace(/\/$/, "") !== "/api/admin";
   const user = await getUser();
-  if (!user) return json({ error: "Sign in required" }, 401);
-  if (!isOwner(user)) return json({ error: "This page is only for the site owner." }, 403);
+  if (!isOwner(user)) {
+    const status = user?.id ? 403 : 401;
+    if (!page) return json({ error: status === 401 ? "Sign in required" : "Access denied" }, status);
+    return html(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Access restricted</title><h1>Access restricted</h1><p>Sign in to Embodying Sane with an authorized account to continue.</p><a href="/">Return to Embodying Sane</a></html>`, status);
+  }
+
+  if (page) {
+    if (req.method === "HEAD") return html(null);
+    if (req.method !== "GET") return json({ error: "Method not allowed" }, 405);
+    return html(await readFile("netlify/private/admin.html", "utf8"));
+  }
 
   if (req.method === "POST") {
-    const body = await req.json().catch(() => ({}));
+    try {
+      verifyRequestOrigin(req);
+    } catch {
+      return json({ error: "Request not allowed" }, 403);
+    }
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return json({ error: "Invalid request" }, 400);
 
     if (body.action === "confirm" && typeof body.userId === "string") {
       await admin.updateUser(body.userId, { confirm: true });
@@ -165,4 +193,4 @@ export default async (req) => {
   });
 };
 
-export const config = { path: "/api/admin" };
+export const config = { path: ["/api/admin", "/admin", "/admin/", "/admin.html"] };

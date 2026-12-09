@@ -1,5 +1,6 @@
 # Local Netlify folder
 .netlify
+dist/
 
 # Dependencies
 node_modules

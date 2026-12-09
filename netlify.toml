@@ -1,6 +1,16 @@
 [build]
-  publish = "."
+  command = "node scripts/stage-site.mjs"
+  publish = "dist"
   functions = "netlify/functions"
+
+[functions.admin]
+  included_files = ["netlify/private/admin.html"]
+
+[[redirects]]
+  from = "/netlify/private/*"
+  to = "/index.html"
+  status = 404
+  force = true
 
 # Ensure the sitemap is always served with an explicit XML content type
 # instead of relying on implicit extension-based defaults.

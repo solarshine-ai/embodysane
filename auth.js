@@ -199,7 +199,12 @@ const updateAuthUi = () => {
   if (signedInCard) signedInCard.style.display = signedIn ? "block" : "none";
   if (signedIn && accountState) setSyncStatus("Saved across devices", "#4cc9a8");
   const adminLink = document.getElementById("admin-link");
-  if (adminLink) adminLink.style.display = signedIn && accountState?.user?.isOwner ? "block" : "none";
+  if (adminLink) {
+    const isOwner = signedIn && accountState?.user?.isOwner;
+    adminLink.style.display = isOwner ? "block" : "none";
+    if (isOwner) adminLink.href = "/admin";
+    else adminLink.removeAttribute("href");
+  }
 };
 
 const setAuthMode = (mode) => {

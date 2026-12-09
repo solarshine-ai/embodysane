@@ -3,11 +3,6 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<!-- Google tag (gtag.js) — GA4 property G-33VLSPHTJC.
-     Kept inline (Google's documented snippet) so the measurement config cannot
-     fail independently of the page: an external config file is one more request
-     that can 404, time out, or be dropped by tracker blockers, and when it is
-     dropped gtag.js loads but is never configured and nothing is collected. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-33VLSPHTJC"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -16,9 +11,6 @@ gtag('js', new Date());
 
 gtag('config', 'G-33VLSPHTJC');
 </script>
-<!-- Meta Pixel Code — pixel 4178928338907827. Inline like the Google tag above so
-     the init/PageView calls cannot fail separately from the page. The <noscript>
-     fallback image lives at the top of <body>, since <img> is not valid in <head>. -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -31,7 +23,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '4178928338907827');
 fbq('track', 'PageView');
 </script>
-<!-- End Meta Pixel Code -->
 <title>Embodying Sane | Relationship Empowerment & Support</title>
 <meta name="description" content="Embodying Sane: self discovery tests, an AI conversation analyzer that reads communication patterns and boundaries, and a private diary to track what you notice."/>
 <meta name="keywords" content="relationship self discovery quiz, attachment style quiz, love language test, gaslighting test, am I being gaslit, toxic relationship test, people pleaser test, boundary test, manipulation patterns, emotional abuse awareness, trauma healing, relationship pattern analyzer"/>
@@ -106,6 +97,14 @@ textarea,input{font-family:'Georgia','Times New Roman',serif;outline:none}
 .flag-item{background:rgba(13,18,48,0.75);border:1px solid rgba(201,168,76,0.12);border-radius:14px;padding:15px 17px;cursor:pointer;transition:all 0.25s ease;margin-bottom:10px}
 .upload-zone{border:1.5px dashed rgba(201,168,76,0.22);border-radius:14px;padding:42px 20px;text-align:center;cursor:pointer;margin-bottom:16px}
 .risk-badge{display:inline-block;padding:8px 24px;border-radius:30px;font-size:17px;letter-spacing:2px;margin-bottom:14px}
+.decision-card h2{font-size:23px;font-weight:400;line-height:1.3;margin:4px 0 12px}
+.decision-card p{color:#c8bfe0;font-size:14px;line-height:1.7}
+.decision-card details{border-top:1px solid rgba(201,168,76,0.2);padding:12px 0}
+.decision-card details p{margin:8px 0 0}
+.decision-card summary{color:#f0eafa;cursor:pointer;line-height:1.5}
+.decision-card a,.decision-links button{color:#e8c96a;text-decoration:underline;text-underline-offset:3px}
+.decision-links{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:15px}
+.decision-links button{border:0;background:none;padding:0;font:inherit}
 #splash{position:fixed;inset:0;background:#07091a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;transition:opacity 0.5s ease}
 #splash.hidden{opacity:0;pointer-events:none}
 .dot-loader{display:flex;gap:7px;margin-top:48px}
@@ -302,14 +301,46 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
   </section>
   <section class="card" style="border-color:rgba(76,201,168,0.25)">
     <span class="lbl">Your space, your pace</span>
-    <p style="color:#c8bfe0;font-size:14px;line-height:1.75;margin-bottom:12px">Your reflections are private. You choose what to save, and you can download or clear saved data in Settings.</p>
+    <p style="color:#c8bfe0;font-size:14px;line-height:1.75;margin-bottom:12px">You choose what to save. Signed-in entries sync across devices, and you can download or clear saved data in Settings. The Analyzer sends the text or image you submit to Anthropic for processing. Remove names and other identifying details before sharing.</p>
     <p style="color:#7a6f98;font-size:12px;line-height:1.65">Recommended for ages 15+. This app is not therapy, emergency support, or a diagnosis. If you are in immediate danger, contact local emergency services or a trusted crisis resource.</p>
+  </section>
+  <section class="card decision-card" aria-labelledby="fit-title">
+    <span class="lbl">Find your fit</span>
+    <h2 id="fit-title">What kind of support do you want?</h2>
+    <p style="margin-bottom:14px">Choose what you need right now. You don’t have to share anything to use this guide.</p>
+    <details>
+      <summary>A starting point for noticing patterns</summary>
+      <p>Try the <a href="#screen-tests" onclick="event.preventDefault();goTo('tests')">free self-discovery checks</a>, without an account or card. The results are prompts for reflection, not a diagnosis or proof of someone’s intent.</p>
+    </details>
+    <details>
+      <summary>Somewhere to write, without AI feedback</summary>
+      <p>A paper journal or a notes app may be enough. Embodying Sane adds guided prompts, mood tracking, and a timeline. You can use those without submitting a conversation to the Analyzer.</p>
+    </details>
+    <details>
+      <summary>Another perspective on a conversation</summary>
+      <p>The Conversation Analyzer offers possible patterns and quotes from the material you submit. It can miss context or be wrong. It requires sign-in and eligible access.</p>
+    </details>
+    <details>
+      <summary>Support from a qualified person</summary>
+      <p>If you’re looking for treatment, ongoing professional support, or a clinical assessment, look for a licensed provider, including through a therapy service. Embodying Sane doesn’t provide therapy or appointments.</p>
+    </details>
+  </section>
+  <section class="card decision-card" aria-labelledby="pricing-support-title">
+    <span class="lbl">Before you subscribe</span>
+    <h2 id="pricing-support-title">Pricing, refunds, and support</h2>
+    <p>The subscription is $3.69 per month. You can cancel anytime and keep access through the paid billing period. Subscription payments generally aren’t refundable; a verified technical issue may qualify for a prorated refund under the refund policy.</p>
+    <p style="margin-top:10px">For billing or app help, email <a href="mailto:support@embodysane.com">support@embodysane.com</a>. Please don’t include private conversations or screenshots in your first message.</p>
+    <div class="decision-links">
+      <button type="button" onclick="goTo('refund')">Refund policy</button>
+      <button type="button" onclick="goTo('privacy')">Privacy policy</button>
+    </div>
   </section>
   <section class="card" style="text-align:center;padding:28px 20px">
     <h2 style="color:#f0eafa;font-size:21px;font-weight:400;margin-bottom:10px">Start with one honest answer.</h2>
     <p style="color:#9d93b8;font-size:13px;line-height:1.7;margin-bottom:18px">The first check is free and private.</p>
     <button class="btn btn-gold" onclick="goTo('tests')">Take the free check</button>
     <button class="btn btn-outline" onclick="goTo('home')">Explore the app</button>
+    <button class="btn btn-ghost" onclick="showAuthModal('login')">Sign in</button>
     <p style="color:#7a6f98;font-size:10px;letter-spacing:1px;margin-top:12px">A SOLAR @ SHINE INNOVATIONS PROJECT</p>
   </section>
 </div>
@@ -572,7 +603,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
     <div id="account-signed-in" style="display:none">
       <p data-account-email style="color:#f0eafa;font-size:14px;margin-bottom:6px"></p>
       <p id="account-sync-status" style="color:#4cc9a8;font-size:11px;margin-bottom:14px">Saved across devices</p>
-      <a id="admin-link" href="/admin" class="btn btn-gold" style="display:none;text-align:center;text-decoration:none;box-sizing:border-box">Owner Admin</a>
+      <a id="admin-link" class="btn btn-gold" style="display:none;text-align:center;text-decoration:none;box-sizing:border-box">Owner Admin</a>
       <button class="btn btn-outline" onclick="showAuthModal('login')">Account Options</button>
       <button class="btn btn-ghost" onclick="signOut()">Log Out</button>
     </div>
@@ -651,12 +682,11 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
 <div class="screen" id="screen-privacy">
   <button class="back-btn" onclick="goTo('settings')">← Settings</button>
   <h2 style="color:#f0eafa;font-size:20px;font-weight:400;margin-bottom:4px">Privacy Policy</h2>
-  <p style="color:#7a6f98;font-size:11px;margin-bottom:24px" id="privacy-date"></p>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">What We Collect</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">When you create an account, we collect your email address and optional name. We also store the diary entries, moods, Vault entries, test results, and account settings you choose to save so they can follow you across devices.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">How Your Data Is Stored</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">Signed-in account data is stored in Netlify's managed database and cached in your browser for app performance. Existing browser data is moved into your account when you first sign in. You can download or clear your saved data from Settings.</div></div>
-  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Conversation Analyzer & AI</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">When you use the Conversation Analyzer, your conversation text or screenshot is sent to Anthropic's API for analysis. We strongly recommend removing names or identifying details before submitting. We do not store your conversation content.</div></div>
+  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Conversation Analyzer & AI</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">When you use the Conversation Analyzer, your conversation text or screenshot is sent to Anthropic for analysis. Remove names and identifying details before submitting. If you save an analysis to your diary, the saved result can include excerpts from what you submitted.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Payments</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">Payments are processed securely through Stripe. We store Stripe customer and subscription identifiers with your account to confirm access, but we do not store your payment card information.</div></div>
-  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">We Do Not Sell Your Data</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">We do not sell, rent, share, or monetize your personal data in any form.</div></div>
+  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Service Providers and Site Analytics</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">We do not sell or rent your personal data. We use service providers to run the app, including for hosting, payments, email, and AI analysis. The site also uses Google Analytics and Meta Pixel to measure page visits.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Contact</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">privacy@embodysane.com</div></div>
 </div>
 
@@ -664,8 +694,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
 <div class="screen" id="screen-refund">
   <button class="back-btn" onclick="goTo('settings')">← Settings</button>
   <h2 style="color:#f0eafa;font-size:20px;font-weight:400;margin-bottom:4px">Refund Policy</h2>
-  <p style="color:#7a6f98;font-size:11px;margin-bottom:24px" id="refund-date"></p>
-  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">3-Day Free Trial</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">All new users receive a 3-day free trial with full access to every feature. No credit card required. If you decide not to subscribe, your trial expires with no charge.</div></div>
+  <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Try Before Subscribing</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">The self-discovery checks are free. A three-day trial lets you explore additional reflection tools without a credit card or automatic charge. The AI Analyzer requires sign-in and eligible access.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Subscription</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">Embodying Sane is $3.69/month. You may cancel anytime and your access continues through the end of the current billing period.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">No Refunds — General Policy</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">All subscription payments are non-refundable. This includes partial months, unused time, and cases where you forgot to cancel. Use your free trial to evaluate before subscribing.</div></div>
   <div class="legal-section"><div style="color:#c9a84c;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Exception: App Not Functioning</div><div style="color:#9d93b8;font-size:13px;line-height:1.75">If the app has a verified technical failure preventing access to core features for more than 72 hours after a support request, you may be eligible for a prorated refund. Email support@embodysane.com.</div></div>
@@ -689,7 +718,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
   <div class="spm-box">
     <button class="spm-close" onclick="closePricingModal()">&times;</button>
     <h3 class="spm-heading">Expand Your Relational Awareness.</h3>
-    <p class="spm-sub">You've used your free daily diagnostics. Unlock unlimited communication pattern analysis, trauma healing tools, and cognitive clarity.</p>
+    <p class="spm-sub">Subscribe for unlimited Conversation Analyzer runs and access to the app’s guided reflection tools.</p>
     <div class="spm-price-card">
       <span class="spm-price">$3.69</span>
       <span class="spm-period"> / month</span>
@@ -1563,9 +1592,6 @@ window.addEventListener('DOMContentLoaded',async ()=>{
   const handledCreditsReturn=await handleCreditsReturn();
   const handledStripeReturn=await handleStripeReturn();
   if(!handledStripeReturn&&!handledCreditsReturn)await syncSubscriptionAccess();
-  const d=fmtDate();
-  document.getElementById('privacy-date').textContent='Effective: '+d;
-  document.getElementById('refund-date').textContent='Effective: '+d;
   document.getElementById('splash-sun').innerHTML=sunSVG(110);
   document.getElementById('paywall-sun').innerHTML=sunSVG(80,true);
   document.getElementById('home-sun').innerHTML=sunSVG(44);
