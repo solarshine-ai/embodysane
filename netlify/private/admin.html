@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Owner Admin · Embodying Sane</title>
-<script type="importmap">{"imports":{"gotrue-js":"/assets/vendor/gotrue.js"}}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#07091a;color:#f0eafa;font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:28px 18px 60px}
@@ -52,15 +51,10 @@ code{background:rgba(255,255,255,0.07);padding:1px 6px;border-radius:5px;font-si
   <h1>Owner Admin</h1>
   <p class="muted">Everyone who has an account, pays, joined the inner circle or took a quiz, plus every email the app has sent.</p>
 
-  <div id="signin" class="card" style="display:none;max-width:420px">
-    <h2>Sign in as the owner</h2>
-    <p class="muted" id="signin-msg" style="margin-bottom:12px">Use your owner email.</p>
-    <input id="si-email" type="email" placeholder="Owner email" autocomplete="email">
-    <input id="si-password" type="password" placeholder="Password" autocomplete="current-password">
-    <div class="row">
-      <button id="si-login">Sign In</button>
-      <button id="si-link" class="ghost">Email Me a Sign-In Link</button>
-    </div>
+  <div id="status" class="card" role="status">
+    <p id="status-msg" class="muted">Loading the dashboard…</p>
+    <a href="/">Return to Embodying Sane</a>
+    <button id="retry" class="ghost">Retry</button>
   </div>
 
   <div id="app" style="display:none">
@@ -89,8 +83,6 @@ code{background:rgba(255,255,255,0.07);padding:1px 6px;border-radius:5px;font-si
 <div id="toast"></div>
 
 <script type="module">
-import { getUser, login } from "/assets/vendor/netlify-identity.js";
-
 const $ = (id) => document.getElementById(id);
 let state = null;
 let filter = "all";
@@ -287,48 +279,31 @@ $("export").addEventListener("click", () => {
   a.remove();
 });
 $("refresh").addEventListener("click", () => load());
+$("retry").addEventListener("click", () => load());
 
-const showSignIn = (message) => {
+const showStatus = (message) => {
+  state = null;
   $("app").style.display = "none";
-  $("signin").style.display = "block";
-  if (message) $("signin-msg").textContent = message;
+  for (const id of ["email-status", "tiles", "filters", "people", "emails"]) $(id).replaceChildren();
+  $("status").style.display = "block";
+  $("status-msg").textContent = message;
 };
 
-$("si-login").addEventListener("click", async () => {
-  try {
-    await login($("si-email").value.trim(), $("si-password").value);
-    load();
-  } catch (error) {
-    $("signin-msg").textContent = "That email and password didn't match. Use Email Me a Sign-In Link instead.";
-  }
-});
-$("si-link").addEventListener("click", async () => {
-  const email = $("si-email").value.trim();
-  if (!email) { $("signin-msg").textContent = "Enter your email first."; return; }
-  const res = await fetch("/api/auth/magic-link", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, purpose: "signin" }),
-  });
-  const data = await res.json().catch(() => ({}));
-  $("signin-msg").textContent = res.ok
-    ? "Check your email. The link opens the app signed in; then come back to embodysane.com/admin."
-    : data.error || "Could not send the link.";
-});
-
 async function load() {
-  await getUser();
-  const res = await fetch("/api/admin", { headers: { Accept: "application/json" } });
-  if (res.status === 401) return showSignIn();
-  if (res.status === 403) return showSignIn("You're signed in, but not with the owner email. Log out in the app and sign in with the owner email.");
-  if (!res.ok) return toast("Could not load the admin data. Try Refresh.");
-  state = await res.json();
-  $("signin").style.display = "none";
-  $("app").style.display = "block";
-  renderStatus();
-  renderTiles();
-  renderPeople();
-  renderEmails();
+  try {
+    const res = await fetch("/api/admin", { headers: { Accept: "application/json" }, cache: "no-store" });
+    if (res.status === 401 || res.status === 403) return showStatus("Sign in again from the app with an authorized account.");
+    if (!res.ok) return showStatus("Could not load the dashboard. Try again.");
+    state = await res.json();
+    renderStatus();
+    renderTiles();
+    renderPeople();
+    renderEmails();
+    $("status").style.display = "none";
+    $("app").style.display = "block";
+  } catch {
+    showStatus("Could not load the dashboard. Try again.");
+  }
 }
 
 load();
