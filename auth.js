@@ -14,6 +14,7 @@ let currentUser = null;
 let accountState = null;
 let syncTimer = null;
 let authMode = "login";
+let checkoutPending = false;
 
 const readJson = (key, fallback) => {
   try {
@@ -234,11 +235,11 @@ const setAuthMode = (mode) => {
   setMessage("");
 };
 
-const showAuthModal = (mode = "login", message = "") => {
+const showAuthModal = (mode = "login", message = "", { reauthenticate = false } = {}) => {
   const overlay = document.getElementById("auth-overlay");
   overlay?.classList.add("active");
   overlay?.setAttribute("aria-hidden", "false");
-  if (currentUser) {
+  if (currentUser && !reauthenticate) {
     document.getElementById("auth-current-user").style.display = "block";
     document.querySelector(".auth-tabs").style.display = "none";
     document.getElementById("auth-main-forms").style.display = "none";
@@ -396,41 +397,37 @@ const signOut = async () => {
   location.reload();
 };
 
-// Falls back to the Payment Link so a missing STRIPE_PRICE_ID, or any Stripe
-// outage on session creation, never leaves the subscribe button dead.
-const openPaymentLinkFallback = () => {
+const subscriptionPaymentLink = (user) => {
   const url = new URL(window.STRIPE_LINK, window.location.href);
-  url.searchParams.set("prefilled_email", currentUser.email);
-  url.searchParams.set("client_reference_id", currentUser.id);
-  window.open(url.toString(), "_blank", "noopener");
+  url.searchParams.set("prefilled_email", user.email);
+  url.searchParams.set("client_reference_id", user.id);
+  return url.toString();
 };
 
 const openStripeCheckout = async () => {
-  if (!currentUser?.email) {
+  if (checkoutPending) return;
+  const user = currentUser;
+  if (!user?.id || !user.email) {
     showAuthModal("signup", "Create or sign in to an account before subscribing, so access follows you across devices.");
     return;
   }
-  // Stripe must be reached from a user gesture or the popup gets blocked, so the
-  // tab is opened synchronously and navigated once the session URL comes back.
-  const tab = window.open("", "_blank", "noopener");
+
+  checkoutPending = true;
+  const buttons = document.querySelectorAll("[data-subscribe]");
+  buttons.forEach((button) => { button.disabled = true; });
   try {
-    const response = await fetch("/api/create-checkout", { method: "POST" });
-    const data = await response.json().catch(() => ({}));
-    if (response.ok && data.url) {
-      if (tab) tab.location = data.url;
-      else window.location.assign(data.url);
+    const response = await fetch("/api/create-checkout", { method: "POST" }).catch(() => null);
+    if (response?.status === 401) {
+      showAuthModal("login", "Sign in again to continue to checkout.", { reauthenticate: true });
       return;
     }
-    if (response.status === 401) {
-      tab?.close();
-      showAuthModal("login", "Sign in again to continue to checkout.");
-      return;
-    }
-    throw new Error(data.error || `Checkout unavailable (${response.status})`);
-  } catch (error) {
-    console.error("Falling back to the Stripe Payment Link.", error);
-    tab?.close();
-    openPaymentLinkFallback();
+    const checkout = response?.ok ? await response.json().catch(() => null) : null;
+    window.location.assign(checkout?.url || subscriptionPaymentLink(user));
+  } catch {
+    alert("Could not open checkout. Please try again.");
+  } finally {
+    checkoutPending = false;
+    buttons.forEach((button) => { button.disabled = false; });
   }
 };
 
