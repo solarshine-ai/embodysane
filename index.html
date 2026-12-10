@@ -85,7 +85,8 @@ textarea,input{font-family:'Georgia','Times New Roman',serif;outline:none}
 .nav-btn .icon{font-size:17px;line-height:1}
 .nav-btn .nav-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
 .nav-dot{width:4px;height:4px;border-radius:50%;background:#c9a84c;margin-top:1px}
-#trial-banner{background:linear-gradient(90deg,rgba(61,21,69,0.9),rgba(107,37,128,0.6));border-bottom:1px solid rgba(201,168,76,0.22);padding:10px 20px;display:none;justify-content:space-between;align-items:center;cursor:pointer}
+#trial-banner{width:100%;background:linear-gradient(90deg,rgba(61,21,69,0.9),rgba(107,37,128,0.6));border:0;border-bottom:1px solid rgba(201,168,76,0.22);padding:10px 20px;display:none;justify-content:space-between;align-items:center;cursor:pointer}
+button[data-subscribe]:disabled{opacity:0.6;cursor:wait}
 .progress-wrap{margin-bottom:24px}
 .progress-meta{display:flex;justify-content:space-between;margin-bottom:8px}
 .progress-track{width:100%;height:2px;background:rgba(255,255,255,0.06);border-radius:1px}
@@ -237,10 +238,10 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
 
 <div id="app">
 <div class="triangle"></div>
-<div id="trial-banner" onclick="openStripeCheckout()">
+<button id="trial-banner" type="button" data-subscribe onclick="openStripeCheckout()">
   <span style="color:#e8c96a;font-size:11px;letter-spacing:1px" id="trial-text">Free Trial — 3 days left</span>
   <span style="color:#c9a84c;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:1px solid #c9a84c;padding:4px 10px;border-radius:10px">Subscribe $3.69/month</span>
-</div>
+</button>
 
 <!-- PAYWALL -->
 <div id="paywall">
@@ -259,7 +260,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
   </div>
   <p style="color:#f0eafa;font-size:26px;margin-bottom:4px">$3.69 <span style="font-size:14px;color:#7a6f98">/ month</span></p>
   <p style="color:#7a6f98;font-size:11px;letter-spacing:1px;margin-bottom:20px">Cancel anytime</p>
-  <button class="btn btn-gold" onclick="openStripeCheckout()">Subscribe Now</button>
+  <button class="btn btn-gold" type="button" data-subscribe onclick="openStripeCheckout()">Subscribe Now</button>
   <div style="display:flex;justify-content:center;gap:20px;margin-top:16px">
     <button onclick="goTo('privacy')" style="background:none;border:none;color:#7a6f98;font-size:11px;text-decoration:underline">Privacy Policy</button>
     <button onclick="goTo('refund')" style="background:none;border:none;color:#7a6f98;font-size:11px;text-decoration:underline">Refund Policy</button>
@@ -612,7 +613,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
     <span class="lbl">Subscription</span>
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span id="sub-status" style="font-size:14px"></span>
-      <button id="sub-btn" onclick="openStripeCheckout()" style="background:linear-gradient(135deg,#6b2580,#c9a84c);border:none;border-radius:8px;padding:8px 14px;color:#07091a;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:none">Subscribe</button>
+      <button id="sub-btn" type="button" data-subscribe onclick="openStripeCheckout()" style="background:linear-gradient(135deg,#6b2580,#c9a84c);border:none;border-radius:8px;padding:8px 14px;color:#07091a;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:none">Subscribe</button>
     </div>
   </div>
   <div class="card" style="margin-bottom:12px">
@@ -729,7 +730,7 @@ src="https://www.facebook.com/tr?id=4178928338907827&ev=PageView&noscript=1"
       <li>🧠 <strong>Deep Cognitive Checks:</strong> Track evolving manipulation patterns.</li>
       <li>🛡️ <strong>Boundary Building Maps:</strong> Step-by-step tools for self-discovery.</li>
     </ul>
-    <button class="spm-cta" onclick="openStripeCheckout()">Unlock Unlimited Access</button>
+    <button class="spm-cta" type="button" data-subscribe onclick="openStripeCheckout()">Unlock Unlimited Access</button>
     <div id="spm-packs" style="display:none;margin-top:26px;padding-top:24px;border-top:1px solid #eaeaea">
       <p style="font-size:0.9rem;color:#666;margin:0 0 14px">Not ready for a subscription? Buy analyses outright.</p>
       <div id="spm-pack-buttons" style="display:grid;gap:10px"></div>
